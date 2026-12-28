@@ -1,0 +1,90 @@
+{
+  "name": "@prokizzle/signable",
+  "version": "0.1.0",
+  "description": "Build, render, and e-sign documents: a section schema with placeholders, flattened signed PDFs, an unstyled React signature pad, and AI SDK tools for drafting.",
+  "license": "MIT",
+  "author": "Nick Prokesch",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prokizzle/signable.git"
+  },
+  "homepage": "https://github.com/prokizzle/signable#readme",
+  "bugs": "https://github.com/prokizzle/signable/issues",
+  "keywords": [
+    "e-signature",
+    "esign",
+    "waiver",
+    "contract",
+    "pdf",
+    "pdf-lib",
+    "signature-pad",
+    "react",
+    "ai-sdk",
+    "documents"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./pdf": {
+      "types": "./dist/pdf/index.d.ts",
+      "default": "./dist/pdf/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./ai": {
+      "types": "./dist/ai/index.d.ts",
+      "default": "./dist/ai/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "html-to-text": "^10.0.1",
+    "pdf-lib": "^1.17.1",
+    "sanitize-html": "^2.19.0",
+    "signature_pad": "^5.1.11",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/html-to-text": "^9.0.4",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.0.0",
+    "@types/sanitize-html": "^2.16.2",
+    "ai": "^7.1.21",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
